@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secrets 🤫</title>
+  <link rel="icon" type="image/png" href="Logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    /* internal CSS — home page only */
+    .home-main{padding-top:44px; padding-bottom:90px}            /* clear gap between the nav tab and the table */
+    .lb-title{text-align:center; color:#fff2dc; font-size:clamp(1.8rem,5vw,3rem); text-shadow:0 4px 0 #5a0b02; margin:0}
+    .lb-title span{display:inline-block; margin:0 .35em; animation:wob 2.6s ease-in-out infinite}
+    .lb-title span:last-child{animation-delay:1.3s}
+    @keyframes wob{50%{transform:rotate(-14deg) scale(1.15)}}
+    .lb-sub{text-align:center; color:#ffe9c7; font-style:italic; font-size:1.15rem; margin:6px 0 26px}
+    .lb-wrap{border:4px solid #ffd08a; border-radius:18px; overflow:hidden; box-shadow:0 14px 34px rgba(0,0,0,.45); background:#ffe9cc}
+    table.lb{width:100%; margin:0; border-collapse:collapse; text-align:center; font-weight:600}
+    table.lb th{background:linear-gradient(90deg,#6d0f05,#c92a12 55%,#ff7a18); color:#fff; padding:12px 8px; font-family:'Lilita One','Baloo 2','Aptos Display','Comic Sans MS',cursive; font-weight:400; letter-spacing:.05em; white-space:nowrap}
+    table.lb td{padding:10px 8px; background:linear-gradient(90deg,#fff0db,#ffdcb0); border-bottom:2px solid #ffc88a; transition:var(--ease)}
+    table.lb tr:hover td{filter:brightness(.97)}
+    table.lb tr.me td{background:linear-gradient(90deg,#ff9a3c,#ff5a1f); color:#fff; font-weight:700; border-bottom-color:#e8341c}
+    table.lb td.name{text-align:left; padding-left:18px}
+    .empty{padding:26px; text-align:center; font-weight:700; background:#ffe9cc}
+    .flash{max-width:760px; margin:0 auto 26px; padding:14px 18px; border-radius:16px; border:4px solid #3b0a04; background:linear-gradient(135deg,#fff1d6,#ffd9a0); text-align:center; font-weight:700; color:#4a0a03; box-shadow:0 8px 22px rgba(0,0,0,.35); animation:drop .5s ease}
+    @keyframes drop{from{opacity:0; transform:translateY(-16px)}}
+    #qBubble{
+      position:fixed; right:26px; bottom:26px; z-index:900; width:62px; height:62px; border-radius:50%; border:4px solid #fff;
+      background:radial-gradient(circle at 30% 28%,#9cf29c,#1fa23a 70%); color:#fff; font-size:2rem; font-weight:900; cursor:pointer;
+      box-shadow:0 8px 20px rgba(0,0,0,.45); animation:bob 2.8s ease-in-out infinite; transition:filter var(--ease);
+    }
+    #qBubble.js-hover{filter:brightness(1.15)}
+    @keyframes bob{50%{transform:translateY(-10px)}}
+    .win.wide{width:min(900px,96vw)}
+  </style>
+</head>
+<body>
+  <div id="chrome"></div>
+
+  <main class="container-xxl home-main">
+    <div id="flash"></div>
+    <h2 class="lb-title"><span>🏆</span>Leaderboard<span>🏆</span></h2>
+    <p class="lb-sub">The top ranked Sherlock Holmes</p>
+    <div class="lb-wrap"><div class="table-responsive" id="lbHost"></div></div>
+  </main>
+
+  <button id="qBubble" type="button" aria-label="Stage ? leaderboard" title="Stage ? leaderboard">?</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
